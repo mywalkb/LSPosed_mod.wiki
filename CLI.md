@@ -4,12 +4,14 @@ Must be enabled from gui manager: Settings -> Enable CLI
 
 For security reason there is the possibility to set a session timeout, the first time a pin code is requested after the timeout a new code is requested. The PIN code is requested for each process. If the device is strong secure, we can set session timeout to _Disabled_, so no pin code is required.
 
-There are 4 subcommands:
+There are 6 subcommands:
 
 - log => show LSPosed's log 
 - modules => manage modules enabled, disable and list
 - scope => manage scope for a module add, remove and list
 - status => show the status of LSPosed
+- backup => backup module's settings
+- restore => restore module's settings
 
 Examples:
 
@@ -167,4 +169,55 @@ LSPosed has 2 logs, normal and verbose. Without the parameter -v the operations 
 
 ```
 /data/adb/lspd/bin/cli log -v -c
+```
+
+### Backup
+
+Without arguments start a backup of all modules and make a file with name LSPosed_\<date and time\>.lsp.gz
+
+```
+/data/adb/lspd/bin/cli backup -h
+Usage: cli backup [-h] [-f=<file>] [<module name>...]
+      [<module name>...]   module's name default all
+  -f, --file=<file>        output file
+  -h, help, --help         display this help message
+```
+
+Backup all to file
+
+```
+/data/adb/lspd/bin/cli backup -f mybackup.lsp
+```
+
+Backup one or more modules's settings
+
+```
+/data/adb/lspd/bin/cli backup org.testmodule1
+/data/adb/lspd/bin/cli backup org.testmodule1 org.testmodule2
+```
+
+### Restore
+
+Restore require restore file from previous backup (cli or gui)
+
+```
+/data/adb/lspd/bin/cli restore
+Missing required option: '--file=<file>'
+Usage: cli restore [-h] -f=<file> [<module name>...]
+      [<module name>...]   module's name default all
+  -f, --file=<file>        input file
+  -h, help, --help         display this help message
+```
+
+Restore all modules's settings in file
+
+```
+/data/adb/lspd/bin/cli restore -f mybackup.lsp
+```
+
+Restore one or more modules's settings
+
+```
+/data/adb/lspd/bin/cli restore -f mybackup.lsp org.testmodule1
+/data/adb/lspd/bin/cli restore -f mybackup.lsp org.testmodule1 org.testmodule2
 ```
